@@ -3219,8 +3219,9 @@
 
   // ---------- foil toggle on deck pages: card menu item and the F key ----------
 
-  // Deck cards are [data-deck-card-id] elements holding the card's Scryfall image.
-  const deckCardOf = (el) => (el && el.closest ? el.closest('[data-deck-card-id]') : null);
+  // Deck cards are elements holding the card's Scryfall image, marked [data-deck-card-key]
+  // ([data-deck-card-id] before edhplay renamed it).
+  const deckCardOf = (el) => (el && el.closest ? el.closest('[data-deck-card-key], [data-deck-card-id]') : null);
   let hoveredCard = null;   // deck card under the pointer, for the F key
   let menuCard = null;      // deck card whose menu was just opened: { el, at }
 
